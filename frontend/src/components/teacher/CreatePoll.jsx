@@ -14,7 +14,6 @@ export default function CreatePoll() {
     { text: "", isCorrect: false },
   ]);
 
-  // lock question & options when poll is active
   useEffect(() => {
     if (pollActive && activeQuestion) {
       setQuestion(activeQuestion.text);
@@ -70,48 +69,78 @@ export default function CreatePoll() {
   };
 
   return (
-    <div className="bg-white p-6 rounded-lg shadow space-y-6">
-      <h2 className="text-xl font-semibold">Create Poll</h2>
-      <textarea
-        disabled={pollActive}
-        className="w-full border p-3 rounded"
-        placeholder="Type your question here"
-        value={question}
-        onChange={(e) => setQuestion(e.target.value)}
-      />
+    <div className="bg-white rounded-xl shadow p-8 space-y-8">
+      <h2 className="text-2xl font-semibold text-gray-900">
+        Create Poll
+      </h2>
 
-      {options.map((opt, i) => (
-        <div key={i} className="flex items-center gap-4">
-          <input
-            disabled={pollActive}
-            className="flex-1 border p-2 rounded"
-            placeholder={`Option ${i + 1}`}
-            value={opt.text}
-            onChange={(e) => handleOptionChange(i, e.target.value)}
-          />
-          <input
-            type="radio"
-            disabled={pollActive}
-            checked={opt.isCorrect}
-            onChange={() => markCorrect(i)}
-          />
+      {/* Question */}
+      <div>
+        <label className="block text-sm font-medium mb-2">
+          Enter your question
+        </label>
+        <textarea
+          disabled={pollActive}
+          className="w-full border rounded-lg p-4 resize-none focus:outline-none focus:ring-2 focus:ring-purple-500 disabled:bg-gray-100"
+          rows={3}
+          placeholder="Type your question here"
+          value={question}
+          onChange={(e) => setQuestion(e.target.value)}
+        />
+      </div>
+
+      {/* Options */}
+      <div className="space-y-4">
+        <div className="flex justify-between text-sm font-medium text-gray-600">
+          <span>Edit Options</span>
+          <span>Is it Correct?</span>
         </div>
-      ))}
+
+        {options.map((opt, i) => (
+          <div
+            key={i}
+            className="flex items-center gap-4"
+          >
+            <div className="w-8 h-8 rounded-full bg-purple-100 text-purple-600 flex items-center justify-center font-medium">
+              {i + 1}
+            </div>
+
+            <input
+              disabled={pollActive}
+              className="flex-1 border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-purple-500 disabled:bg-gray-100"
+              placeholder={`Option ${i + 1}`}
+              value={opt.text}
+              onChange={(e) =>
+                handleOptionChange(i, e.target.value)
+              }
+            />
+
+            <input
+              type="radio"
+              disabled={pollActive}
+              checked={opt.isCorrect}
+              onChange={() => markCorrect(i)}
+              className="w-4 h-4 accent-purple-600"
+            />
+          </div>
+        ))}
+      </div>
 
       {!pollActive && (
         <button
           onClick={addOption}
-          className="border border-purple-600 text-purple-600 px-4 py-2 rounded"
+          className="border border-purple-600 text-purple-600 px-4 py-2 rounded-lg hover:bg-purple-50 transition"
         >
           + Add Option
         </button>
       )}
 
+      {/* Actions */}
       <div className="flex justify-end gap-4">
         <button
           disabled={pollActive}
           onClick={askQuestion}
-          className="bg-purple-600 text-white px-6 py-2 rounded disabled:opacity-50"
+          className="bg-purple-600 text-white px-8 py-3 rounded-full font-medium hover:bg-purple-700 transition disabled:opacity-50 disabled:cursor-not-allowed"
         >
           Ask Question
         </button>
@@ -119,7 +148,7 @@ export default function CreatePoll() {
         {pollActive && (
           <button
             onClick={nextQuestion}
-            className="bg-purple-600 text-white px-6 py-2 rounded"
+            className="bg-purple-600 text-white px-8 py-3 rounded-full font-medium hover:bg-purple-700 transition"
           >
             Next Question
           </button>
